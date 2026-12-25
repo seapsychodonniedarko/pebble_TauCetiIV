@@ -1,0 +1,80 @@
+{
+    "author": "github.dev@gravitymuffin.nl",
+    "dependencies": {},
+    "keywords": [],
+    "name": "tau-ceti-iv",
+    "pebble": {
+        "capabilities": [
+            "configurable",
+            "health"
+        ],
+        "displayName": "TAU CETI IV",
+        "enableMultiJS": true,
+        "manifestVersion": 2,
+        "messageKeys": [
+            "WEATHER_TEMP",
+            "WEATHER_FEELS_LIKE",
+            "WEATHER_HIGH",
+            "WEATHER_LOW",
+            "WEATHER_RAIN_CHANCE",
+            "WEATHER_HUMIDITY",
+            "WEATHER_WIND",
+            "WEATHER_CONDITION",
+            "WEATHER_LOCATION",
+            "WEATHER_REQUEST"
+        ],
+        "projectType": "native",
+        "resources": {
+            "media": [
+                {
+                    "file": "fonts/marathonshapiro_wide65.otf",
+                    "name": "MARATHONSHAPIRO_WIDE65_56",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "fonts/khinterference-regular.otf",
+                    "name": "KHINTERFERENCE_REGULAR_28",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "fonts/khinterference-regular.otf",
+                    "name": "KHINTERFERENCE_REGULAR_16",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "fonts/khinterference-light.otf",
+                    "name": "KHINTERFERENCE_LIGHT_16",
+                    "targetPlatforms": null,
+                    "type": "font"
+                },
+                {
+                    "file": "images/Runner_B.png",
+                    "name": "RUNNER_B",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/Location_G.png",
+                    "name": "LOCATION_G",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                }
+            ]
+        },
+        "sdkVersion": "3",
+        "targetPlatforms": [
+            "emery"
+        ],
+        "usesPermissions": [
+            "Health"
+        ],
+        "uuid": "30c3bc55-b034-4421-890b-1f7c45e4fbee",
+        "watchapp": {
+            "watchface": true
+        }
+    },
+    "version": "1.0.0"
+}
