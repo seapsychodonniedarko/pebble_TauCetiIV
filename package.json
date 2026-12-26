@@ -34,31 +34,43 @@
                 },
                 {
                     "file": "fonts/khinterference-regular.otf",
-                    "name": "KHINTERFERENCE_REGULAR_28",
+                    "name": "KHINTERFERENCE_REGULAR_23",
                     "targetPlatforms": null,
                     "type": "font"
                 },
                 {
                     "file": "fonts/khinterference-regular.otf",
-                    "name": "KHINTERFERENCE_REGULAR_16",
+                    "name": "KHINTERFERENCE_REGULAR_20",
                     "targetPlatforms": null,
                     "type": "font"
                 },
                 {
-                    "file": "fonts/khinterference-light.otf",
-                    "name": "KHINTERFERENCE_LIGHT_16",
-                    "targetPlatforms": null,
-                    "type": "font"
-                },
-                {
-                    "file": "images/Runner_B.png",
-                    "name": "RUNNER_B",
+                    "file": "images/Icon_Steps.png",
+                    "name": "ICON_STEPS",
                     "targetPlatforms": null,
                     "type": "bitmap"
                 },
                 {
-                    "file": "images/Location_G.png",
-                    "name": "LOCATION_G",
+                    "file": "images/Icon_Weather.png",
+                    "name": "ICON_WEATHER",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/Icon_Battery.png",
+                    "name": "ICON_BATTERY",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/Icon_S_Hole.png",
+                    "name": "ICON_S_HOLE",
+                    "targetPlatforms": null,
+                    "type": "bitmap"
+                },
+                {
+                    "file": "images/Icon_S_X.png",
+                    "name": "ICON_S_X",
                     "targetPlatforms": null,
                     "type": "bitmap"
                 }
@@ -76,5 +88,5 @@
             "watchface": true
         }
     },
-    "version": "1.1.0"
+    "version": "1.2.0"
 }

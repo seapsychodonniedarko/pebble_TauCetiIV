@@ -38,13 +38,15 @@ static int s_weather_countdown = 1;
 
 // Custom fonts - one GFont per (font file, size) pair.
 static GFont s_font_marathonshapiro_wide65_54;
-static GFont s_font_khinterference_regular_28;
-static GFont s_font_khinterference_regular_16;
-static GFont s_font_khinterference_light_16;
+static GFont s_font_khinterference_regular_23;
+static GFont s_font_khinterference_regular_20;
 
 // Bitmap resources.
-static GBitmap *s_bmp_runner_b;
-static GBitmap *s_bmp_location_g;
+static GBitmap *s_bmp_icon_steps;
+static GBitmap *s_bmp_icon_weather;
+static GBitmap *s_bmp_icon_battery;
+static GBitmap *s_bmp_icon_s_hole;
+static GBitmap *s_bmp_icon_s_x;
 
 // Text buffers, one per text-drawing element. snprintf truncates rather than
 // overflowing, so a format string edited longer is safe - it just gets cut off.
@@ -103,49 +105,10 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   graphics_context_set_fill_color(ctx, BACKGROUND_COLOR);
   graphics_fill_rect(ctx, bounds, 0, GCornerNone);
 
-  // ---- Battery bar (batteryBar) ----
-  {
-    const int BATTERY_BAR_POS_X = 0;
-    const int BATTERY_BAR_POS_Y = 208;
-    const int BATTERY_BAR_WIDTH = 200;
-    const int BATTERY_BAR_HEIGHT = 24;
-    // gap between the border and the track
-    const int BATTERY_BAR_PADDING = 0;
-    // corner radius, clamped to half the shorter side
-    const int BATTERY_BAR_RADIUS = 0;
-    const GColor BATTERY_BAR_BACKGROUND_COLOR = GColorFromRGB(0, 0, 0);
-    const GColor BATTERY_BAR_FILL_COLOR = GColorFromRGB(85, 0, 255);
-    const GColor BATTERY_BAR_LOW_COLOR = GColorFromRGB(255, 85, 0);
-    const GColor BATTERY_BAR_CHARGING_COLOR = GColorFromRGB(0, 255, 255);
-    // battery percent at or below which LOW_COLOR is used
-    const int BATTERY_BAR_LOW_THRESHOLD = 0;
-
-    GRect frame = GRect(BATTERY_BAR_POS_X, BATTERY_BAR_POS_Y, BATTERY_BAR_WIDTH, BATTERY_BAR_HEIGHT);
-    const int inset = BATTERY_BAR_PADDING;
-    int track_w = frame.size.w - inset * 2;
-    int track_h = frame.size.h - inset * 2;
-    if (track_w < 0) track_w = 0;
-    if (track_h < 0) track_h = 0;
-    GRect track = GRect(frame.origin.x + inset, frame.origin.y + inset, track_w, track_h);
-    const int track_radius = clamp_radius(BATTERY_BAR_RADIUS, track);
-    GColor bar_color = BATTERY_BAR_FILL_COLOR;
-    if (s_battery_charging) {
-      bar_color = BATTERY_BAR_CHARGING_COLOR;
-    } else if (s_battery_percent <= BATTERY_BAR_LOW_THRESHOLD) {
-      bar_color = BATTERY_BAR_LOW_COLOR;
-    }
-    graphics_context_set_fill_color(ctx, BATTERY_BAR_BACKGROUND_COLOR);
-    graphics_fill_rect(ctx, track, track_radius, GCornersAll);
-    int filled = (track.size.w * s_battery_percent) / 100;
-    GRect level = GRect(track.origin.x, track.origin.y, filled, track.size.h);
-    graphics_context_set_fill_color(ctx, bar_color);
-    graphics_fill_rect(ctx, level, track_radius, GCornersAll);
-  }
-
   // ---- Polygon (rectangle) ----
   {
-    const int POLYGON_POS_X = 0;
-    const int POLYGON_POS_Y = 98;
+    const int POLYGON_POS_X = 1;
+    const int POLYGON_POS_Y = 108;
     const int POLYGON_WIDTH = 40;
     const int POLYGON_HEIGHT = 40;
     // corner radius, clamped to half the shorter side
@@ -165,10 +128,10 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Time (time) ----
   {
-    const int TIME_POS_X = -2;
-    const int TIME_POS_Y = -13;
-    const int TIME_WIDTH = 202;
-    const int TIME_HEIGHT = 62;
+    const int TIME_POS_X = 0;
+    const int TIME_POS_Y = -9;
+    const int TIME_WIDTH = 200;
+    const int TIME_HEIGHT = 56;
     // strftime format
     const char *const TIME_FORMAT = "%H:%M";
     const GColor TIME_COLOR = GColorFromRGB(255, 255, 255);
@@ -185,14 +148,14 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Date (date) ----
   {
-    const int DATE_POS_X = 0;
-    const int DATE_POS_Y = 54;
-    const int DATE_WIDTH = 180;
+    const int DATE_POS_X = 4;
+    const int DATE_POS_Y = 56;
+    const int DATE_WIDTH = 160;
     const int DATE_HEIGHT = 24;
     // strftime format
     const char *const DATE_FORMAT = "%a %d %b";
     const GColor DATE_COLOR = GColorFromRGB(170, 255, 0);
-    const GFont DATE_FONT = s_font_khinterference_regular_28;
+    const GFont DATE_FONT = s_font_khinterference_regular_23;
     const GTextAlignment DATE_ALIGN = GTextAlignmentLeft;
 
     strftime(s_date_text, sizeof(s_date_text), DATE_FORMAT, &s_now);
@@ -205,17 +168,17 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Battery % (batteryText) ----
   {
-    const int BATTERY_POS_X = 115;
-    const int BATTERY_POS_Y = 210;
+    const int BATTERY_POS_X = 48;
+    const int BATTERY_POS_Y = 198;
     const int BATTERY_WIDTH = 80;
-    const int BATTERY_HEIGHT = 16;
+    const int BATTERY_HEIGHT = 22;
     // the percentage is substituted in
     const char *const BATTERY_FORMAT = "%d%%";
     const GColor BATTERY_COLOR = GColorFromRGB(255, 255, 255);
-    const GFont BATTERY_FONT = s_font_khinterference_regular_16;
-    const GTextAlignment BATTERY_ALIGN = GTextAlignmentRight;
-    const GColor BATTERY_LOW_COLOR = GColorFromRGB(85, 0, 255);
-    const GColor BATTERY_CHARGING_COLOR = GColorFromRGB(0, 255, 255);
+    const GFont BATTERY_FONT = s_font_khinterference_regular_20;
+    const GTextAlignment BATTERY_ALIGN = GTextAlignmentLeft;
+    const GColor BATTERY_LOW_COLOR = GColorFromRGB(170, 255, 0);
+    const GColor BATTERY_CHARGING_COLOR = GColorFromRGB(170, 255, 0);
     // battery percent at or below which LOW_COLOR is used
     const int BATTERY_LOW_THRESHOLD = 82;
 
@@ -234,14 +197,14 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Steps (steps) ----
   {
-    const int STEPS_POS_X = 51;
-    const int STEPS_POS_Y = 110;
-    const int STEPS_WIDTH = 142;
-    const int STEPS_HEIGHT = 16;
+    const int STEPS_POS_X = 48;
+    const int STEPS_POS_Y = 116;
+    const int STEPS_WIDTH = 144;
+    const int STEPS_HEIGHT = 22;
     // the step count is substituted in
     const char *const STEPS_FORMAT = "%s steps";
     const GColor STEPS_COLOR = GColorFromRGB(170, 255, 0);
-    const GFont STEPS_FONT = s_font_khinterference_light_16;
+    const GFont STEPS_FONT = s_font_khinterference_regular_20;
     const GTextAlignment STEPS_ALIGN = GTextAlignmentLeft;
 
     int steps = 0;
@@ -259,22 +222,22 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Image (image) ----
   {
-    const int IMAGE_POS_X = 10;
+    const int IMAGE_POS_X = 0;
     const int IMAGE_POS_Y = 108;
     // the bitmap resource is built at exactly this size, so changing these
     // crops the image rather than scaling it
-    const int IMAGE_WIDTH = 20;
-    const int IMAGE_HEIGHT = 20;
+    const int IMAGE_WIDTH = 40;
+    const int IMAGE_HEIGHT = 40;
 
     graphics_context_set_compositing_mode(ctx, GCompOpSet);
-    graphics_draw_bitmap_in_rect(ctx, s_bmp_runner_b, GRect(IMAGE_POS_X, IMAGE_POS_Y, IMAGE_WIDTH, IMAGE_HEIGHT));
+    graphics_draw_bitmap_in_rect(ctx, s_bmp_icon_steps, GRect(IMAGE_POS_X, IMAGE_POS_Y, IMAGE_WIDTH, IMAGE_HEIGHT));
     graphics_context_set_compositing_mode(ctx, GCompOpAssign);
   }
 
   // ---- Polygon 4 (rectangle) ----
   {
-    const int POLYGON_4_POS_X = 40;
-    const int POLYGON_4_POS_Y = 138;
+    const int POLYGON_4_POS_X = 41;
+    const int POLYGON_4_POS_Y = 148;
     const int POLYGON_4_WIDTH = 160;
     const int POLYGON_4_HEIGHT = 40;
     // corner radius, clamped to half the shorter side
@@ -294,16 +257,16 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Weather (weather - temperature) ----
   {
-    const int WEATHER_POS_X = 51;
-    const int WEATHER_POS_Y = 151;
+    const int WEATHER_POS_X = 48;
+    const int WEATHER_POS_Y = 158;
     const int WEATHER_WIDTH = 120;
-    const int WEATHER_HEIGHT = 15;
+    const int WEATHER_HEIGHT = 22;
     // the reading is substituted in
     const char *const WEATHER_FORMAT = "%d°C";
     // shown until the phone reports in
     const char *const WEATHER_PLACEHOLDER = "--";
     const GColor WEATHER_COLOR = GColorFromRGB(0, 0, 0);
-    const GFont WEATHER_FONT = s_font_khinterference_light_16;
+    const GFont WEATHER_FONT = s_font_khinterference_regular_20;
     const GTextAlignment WEATHER_ALIGN = GTextAlignmentLeft;
 
     if (s_weather_ready) {
@@ -319,15 +282,78 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
   // ---- Image 2 (image) ----
   {
-    const int IMAGE_2_POS_X = 10;
+    const int IMAGE_2_POS_X = 0;
     const int IMAGE_2_POS_Y = 148;
     // the bitmap resource is built at exactly this size, so changing these
     // crops the image rather than scaling it
-    const int IMAGE_2_WIDTH = 20;
-    const int IMAGE_2_HEIGHT = 20;
+    const int IMAGE_2_WIDTH = 40;
+    const int IMAGE_2_HEIGHT = 40;
 
     graphics_context_set_compositing_mode(ctx, GCompOpSet);
-    graphics_draw_bitmap_in_rect(ctx, s_bmp_location_g, GRect(IMAGE_2_POS_X, IMAGE_2_POS_Y, IMAGE_2_WIDTH, IMAGE_2_HEIGHT));
+    graphics_draw_bitmap_in_rect(ctx, s_bmp_icon_weather, GRect(IMAGE_2_POS_X, IMAGE_2_POS_Y, IMAGE_2_WIDTH, IMAGE_2_HEIGHT));
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
+  }
+
+  // ---- Polygon copy (rectangle) ----
+  {
+    const int POLYGON_COPY_POS_X = 0;
+    const int POLYGON_COPY_POS_Y = 188;
+    const int POLYGON_COPY_WIDTH = 40;
+    const int POLYGON_COPY_HEIGHT = 40;
+    // corner radius, clamped to half the shorter side
+    const int POLYGON_COPY_RADIUS = 0;
+    const GColor POLYGON_COPY_FILL_COLOR = GColorFromRGB(170, 255, 0);
+    const GColor POLYGON_COPY_STROKE_COLOR = GColorFromRGB(170, 255, 0);
+    const int POLYGON_COPY_STROKE_WIDTH = 1;
+
+    GRect box = GRect(POLYGON_COPY_POS_X, POLYGON_COPY_POS_Y, POLYGON_COPY_WIDTH, POLYGON_COPY_HEIGHT);
+    graphics_context_set_fill_color(ctx, POLYGON_COPY_FILL_COLOR);
+    graphics_fill_rect(ctx, box, clamp_radius(POLYGON_COPY_RADIUS, box), GCornersAll);
+    graphics_context_set_stroke_color(ctx, POLYGON_COPY_STROKE_COLOR);
+    graphics_context_set_stroke_width(ctx, POLYGON_COPY_STROKE_WIDTH);
+    graphics_draw_round_rect(ctx, box, clamp_radius(POLYGON_COPY_RADIUS, box));
+    graphics_context_set_stroke_width(ctx, 1);
+  }
+
+  // ---- Image 3 (image) ----
+  {
+    const int IMAGE_3_POS_X = 0;
+    const int IMAGE_3_POS_Y = 188;
+    // the bitmap resource is built at exactly this size, so changing these
+    // crops the image rather than scaling it
+    const int IMAGE_3_WIDTH = 40;
+    const int IMAGE_3_HEIGHT = 40;
+
+    graphics_context_set_compositing_mode(ctx, GCompOpSet);
+    graphics_draw_bitmap_in_rect(ctx, s_bmp_icon_battery, GRect(IMAGE_3_POS_X, IMAGE_3_POS_Y, IMAGE_3_WIDTH, IMAGE_3_HEIGHT));
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
+  }
+
+  // ---- Image 4 (image) ----
+  {
+    const int IMAGE_4_POS_X = 184;
+    const int IMAGE_4_POS_Y = 60;
+    // the bitmap resource is built at exactly this size, so changing these
+    // crops the image rather than scaling it
+    const int IMAGE_4_WIDTH = 16;
+    const int IMAGE_4_HEIGHT = 16;
+
+    graphics_context_set_compositing_mode(ctx, GCompOpSet);
+    graphics_draw_bitmap_in_rect(ctx, s_bmp_icon_s_hole, GRect(IMAGE_4_POS_X, IMAGE_4_POS_Y, IMAGE_4_WIDTH, IMAGE_4_HEIGHT));
+    graphics_context_set_compositing_mode(ctx, GCompOpAssign);
+  }
+
+  // ---- Image 5 (image) ----
+  {
+    const int IMAGE_5_POS_X = 168;
+    const int IMAGE_5_POS_Y = 60;
+    // the bitmap resource is built at exactly this size, so changing these
+    // crops the image rather than scaling it
+    const int IMAGE_5_WIDTH = 16;
+    const int IMAGE_5_HEIGHT = 16;
+
+    graphics_context_set_compositing_mode(ctx, GCompOpSet);
+    graphics_draw_bitmap_in_rect(ctx, s_bmp_icon_s_x, GRect(IMAGE_5_POS_X, IMAGE_5_POS_Y, IMAGE_5_WIDTH, IMAGE_5_HEIGHT));
     graphics_context_set_compositing_mode(ctx, GCompOpAssign);
   }
 }
@@ -426,12 +452,14 @@ static void main_window_unload(Window *window) {
 static void init(void) {
   // Fonts must exist as resources with exactly these identifiers.
   s_font_marathonshapiro_wide65_54 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_MARATHONSHAPIRO_WIDE65_54));
-  s_font_khinterference_regular_28 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_28));
-  s_font_khinterference_regular_16 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_16));
-  s_font_khinterference_light_16 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_LIGHT_16));
+  s_font_khinterference_regular_23 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_23));
+  s_font_khinterference_regular_20 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_20));
 
-  s_bmp_runner_b = gbitmap_create_with_resource(RESOURCE_ID_RUNNER_B);
-  s_bmp_location_g = gbitmap_create_with_resource(RESOURCE_ID_LOCATION_G);
+  s_bmp_icon_steps = gbitmap_create_with_resource(RESOURCE_ID_ICON_STEPS);
+  s_bmp_icon_weather = gbitmap_create_with_resource(RESOURCE_ID_ICON_WEATHER);
+  s_bmp_icon_battery = gbitmap_create_with_resource(RESOURCE_ID_ICON_BATTERY);
+  s_bmp_icon_s_hole = gbitmap_create_with_resource(RESOURCE_ID_ICON_S_HOLE);
+  s_bmp_icon_s_x = gbitmap_create_with_resource(RESOURCE_ID_ICON_S_X);
 
   time_t now = time(NULL);
   s_now = *localtime(&now);
@@ -464,12 +492,14 @@ static void deinit(void) {
 #if defined(PBL_HEALTH)
   health_service_events_unsubscribe();
 #endif
-  gbitmap_destroy(s_bmp_runner_b);
-  gbitmap_destroy(s_bmp_location_g);
+  gbitmap_destroy(s_bmp_icon_steps);
+  gbitmap_destroy(s_bmp_icon_weather);
+  gbitmap_destroy(s_bmp_icon_battery);
+  gbitmap_destroy(s_bmp_icon_s_hole);
+  gbitmap_destroy(s_bmp_icon_s_x);
   fonts_unload_custom_font(s_font_marathonshapiro_wide65_54);
-  fonts_unload_custom_font(s_font_khinterference_regular_28);
-  fonts_unload_custom_font(s_font_khinterference_regular_16);
-  fonts_unload_custom_font(s_font_khinterference_light_16);
+  fonts_unload_custom_font(s_font_khinterference_regular_23);
+  fonts_unload_custom_font(s_font_khinterference_regular_20);
   window_destroy(s_window);
 }
 
