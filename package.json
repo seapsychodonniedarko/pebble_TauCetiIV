@@ -28,7 +28,7 @@
             "media": [
                 {
                     "file": "fonts/marathonshapiro_wide65.otf",
-                    "name": "MARATHONSHAPIRO_WIDE65_56",
+                    "name": "MARATHONSHAPIRO_WIDE65_54",
                     "targetPlatforms": null,
                     "type": "font"
                 },
@@ -76,5 +76,5 @@
             "watchface": true
         }
     },
-    "version": "1.0.0"
+    "version": "1.1.0"
 }

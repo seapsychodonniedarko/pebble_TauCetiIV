@@ -37,7 +37,7 @@ static bool s_weather_ready = false;
 static int s_weather_countdown = 1;
 
 // Custom fonts - one GFont per (font file, size) pair.
-static GFont s_font_marathonshapiro_wide65_56;
+static GFont s_font_marathonshapiro_wide65_54;
 static GFont s_font_khinterference_regular_28;
 static GFont s_font_khinterference_regular_16;
 static GFont s_font_khinterference_light_16;
@@ -172,7 +172,7 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     // strftime format
     const char *const TIME_FORMAT = "%H:%M";
     const GColor TIME_COLOR = GColorFromRGB(255, 255, 255);
-    const GFont TIME_FONT = s_font_marathonshapiro_wide65_56;
+    const GFont TIME_FONT = s_font_marathonshapiro_wide65_54;
     const GTextAlignment TIME_ALIGN = GTextAlignmentLeft;
 
     strftime(s_time_text, sizeof(s_time_text), TIME_FORMAT, &s_now);
@@ -425,7 +425,7 @@ static void main_window_unload(Window *window) {
 
 static void init(void) {
   // Fonts must exist as resources with exactly these identifiers.
-  s_font_marathonshapiro_wide65_56 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_MARATHONSHAPIRO_WIDE65_56));
+  s_font_marathonshapiro_wide65_54 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_MARATHONSHAPIRO_WIDE65_54));
   s_font_khinterference_regular_28 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_28));
   s_font_khinterference_regular_16 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_REGULAR_16));
   s_font_khinterference_light_16 = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_KHINTERFERENCE_LIGHT_16));
@@ -466,7 +466,7 @@ static void deinit(void) {
 #endif
   gbitmap_destroy(s_bmp_runner_b);
   gbitmap_destroy(s_bmp_location_g);
-  fonts_unload_custom_font(s_font_marathonshapiro_wide65_56);
+  fonts_unload_custom_font(s_font_marathonshapiro_wide65_54);
   fonts_unload_custom_font(s_font_khinterference_regular_28);
   fonts_unload_custom_font(s_font_khinterference_regular_16);
   fonts_unload_custom_font(s_font_khinterference_light_16);
