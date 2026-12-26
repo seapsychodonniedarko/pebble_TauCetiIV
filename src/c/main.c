@@ -149,7 +149,7 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   // ---- Date (date) ----
   {
     const int DATE_POS_X = 4;
-    const int DATE_POS_Y = 56;
+    const int DATE_POS_Y = 54;
     const int DATE_WIDTH = 160;
     const int DATE_HEIGHT = 24;
     // strftime format
