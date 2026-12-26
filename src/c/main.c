@@ -149,7 +149,7 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   // ---- Date (date) ----
   {
     const int DATE_POS_X = 4;
-    const int DATE_POS_Y = 54;
+    const int DATE_POS_Y = 53;
     const int DATE_WIDTH = 160;
     const int DATE_HEIGHT = 24;
     // strftime format
@@ -169,12 +169,12 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   // ---- Battery % (batteryText) ----
   {
     const int BATTERY_POS_X = 48;
-    const int BATTERY_POS_Y = 198;
+    const int BATTERY_POS_Y = 194;
     const int BATTERY_WIDTH = 80;
     const int BATTERY_HEIGHT = 22;
     // the percentage is substituted in
     const char *const BATTERY_FORMAT = "%d%%";
-    const GColor BATTERY_COLOR = GColorFromRGB(255, 255, 255);
+    const GColor BATTERY_COLOR = GColorFromRGB(170, 255, 0);
     const GFont BATTERY_FONT = s_font_khinterference_regular_20;
     const GTextAlignment BATTERY_ALIGN = GTextAlignmentLeft;
     const GColor BATTERY_LOW_COLOR = GColorFromRGB(170, 255, 0);
